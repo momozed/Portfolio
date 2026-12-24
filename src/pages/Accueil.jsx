@@ -1,19 +1,24 @@
-import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { creerScene } from '../scene.js'
-import { projets } from '../projets.js'
+import EventailProjets from '../components/EventailProjets.jsx'
+import { useTransitionFlip } from '../context/TransitionContext.jsx'
 
 export default function Accueil() {
   const canvasRef = useRef(null)
   const mainRef = useRef(null)
+  const cardsMapRef = useRef({})
+  const { state } = useLocation()
+  const { lancerTransition, jouerVersCible, hiddenFlip } = useTransitionFlip()
 
   useEffect(() => {
     document.title = 'Votre Nom, portfolio'
 
     const scene3d = canvasRef.current ? creerScene(canvasRef.current) : null
     const mm = gsap.matchMedia()
+    const skipReveal = Boolean(state?.scrollToProjects)
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (scene3d) {
@@ -26,15 +31,17 @@ export default function Accueil() {
         })
       }
 
-      const sections = mainRef.current?.querySelectorAll('.reveal') ?? []
-      sections.forEach((section) => {
-        gsap.from(section.children, {
-          y: 50,
-          opacity: 0,
-          stagger: 0.15,
-          scrollTrigger: { trigger: section, start: 'top 65%' },
+      if (!skipReveal) {
+        const sections = mainRef.current?.querySelectorAll('.reveal') ?? []
+        sections.forEach((section) => {
+          gsap.from(section.children, {
+            y: 50,
+            opacity: 0,
+            stagger: 0.15,
+            scrollTrigger: { trigger: section, start: 'top 65%' },
+          })
         })
-      })
+      }
     })
 
     ScrollTrigger.refresh()
@@ -43,30 +50,55 @@ export default function Accueil() {
       mm.revert()
       scene3d?.detruire()
     }
+  }, [state?.scrollToProjects])
+
+  const registerCardRef = useCallback((id, el) => {
+    if (el) {
+      cardsMapRef.current[id] = el
+    } else {
+      delete cardsMapRef.current[id]
+    }
   }, [])
+
+  // Si on revient depuis une page projet, on déclenche le Flip retour vers la bonne carte
+  useEffect(() => {
+    if (hiddenFlip?.direction === 'return') {
+      const id = hiddenFlip.id
+      jouerVersCible('return', id, () => cardsMapRef.current[id])
+    }
+  }, [hiddenFlip, jouerVersCible])
+
+  const handleCardClick = useCallback(
+    (e, projet, cardEl) => {
+      // Laisse le navigateur gérer Ctrl+clic, Cmd+clic, clic molette, etc.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      e.preventDefault()
+      lancerTransition({
+        projet,
+        sourceEl: cardEl,
+        direction: 'open',
+        to: `/projet/${projet.id}`,
+      })
+    },
+    [lancerTransition]
+  )
 
   return (
     <>
       <canvas id="scene" ref={canvasRef} aria-hidden="true" />
       <main ref={mainRef}>
         <section className="accueil">
-          <img className="photo" src="images/moi.jpg" alt="Photo de Votre Nom" />
+          <img className="photo" src="images/photo.jpeg" alt="Photo de Votre Nom" />
           <h1>Votre Nom</h1>
           <p>Ce que vous faites, en une phrase.</p>
         </section>
-        <section className="reveal">
+        <section id="projets" className="section-projets reveal">
           <h2>Mes projets</h2>
-          <ul id="liste">
-            {projets.map((p) => (
-              <li key={p.id}>
-                <Link to={`/projet/${p.id}`}>
-                  <img src={p.images[0]} alt="" />
-                  <h3>{p.titre}</h3>
-                  <p>{p.resume}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <EventailProjets
+            onCardClick={handleCardClick}
+            registerCardRef={registerCardRef}
+            hiddenFlipId={hiddenFlip?.direction === 'return' ? hiddenFlip.id : null}
+          />
         </section>
       </main>
     </>
