@@ -1,5 +1,6 @@
 :root {
   --fond: #14213d;
+  --creme: #f4f4ec;
   --texte: #eef2ff;
   --forme: #ffb703;
   --surface: #1e2d4f;
@@ -63,16 +64,26 @@ a {
 
 /* Section Projets & Éventail */
 .section-projets {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: var(--creme);
+  color: var(--fond);
   padding-inline: clamp(1rem, 4vw, 5vw);
   padding-block: 6rem;
   overflow-x: clip;
 }
 
 .section-projets h2 {
+  color: var(--fond);
   text-align: center;
   max-width: none;
   margin-inline: auto;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.section-projets p {
+  text-shadow: none;
 }
 
 .eventail {
@@ -123,16 +134,16 @@ a {
   text-decoration: none;
   color: var(--texte);
   background: #2b3a5c;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 20px 44px rgba(20, 33, 61, 0.22);
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .carte-projet:focus-visible {
   box-shadow:
-    0 0 0 3px var(--fond),
-    0 0 0 6px var(--forme),
-    0 24px 52px rgba(0, 0, 0, 0.45);
+    0 0 0 3px var(--creme),
+    0 0 0 6px var(--fond),
+    0 24px 48px rgba(20, 33, 61, 0.28);
 }
 
 .visuel-projet {
@@ -358,8 +369,32 @@ footer {
   font-size: 1.2rem;
 }
 
+footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+footer a svg {
+  display: block;
+}
+
+footer a:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+footer a:focus-visible {
+  outline: 2px solid var(--forme);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .btn-lien {
+  .btn-lien,
+  footer a {
     transition: none;
   }
 }
