@@ -5,7 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { creerScene } from '../scene.js'
 import EventailProjets from '../components/EventailProjets.jsx'
 import { useTransitionFlip } from '../context/TransitionContext.jsx'
-import { competences, experiences, langues } from '../profil.js'
+import { certificats, competences, experiences, langues } from '../profil.js'
+import IconeCompetence from '../components/IconeCompetence.jsx'
 
 export default function Accueil() {
   const canvasRef = useRef(null)
@@ -15,7 +16,7 @@ export default function Accueil() {
   const { lancerTransition, jouerVersCible, hiddenFlip } = useTransitionFlip()
 
   useEffect(() => {
-    document.title = 'Votre Nom, portfolio'
+    document.title = 'Mohamed Zitouni, portfolio'
 
     const scene3d = canvasRef.current ? creerScene(canvasRef.current) : null
     const mm = gsap.matchMedia()
@@ -89,9 +90,18 @@ export default function Accueil() {
       <canvas id="scene" ref={canvasRef} aria-hidden="true" />
       <main ref={mainRef}>
         <section id="accueil" className="accueil">
-          <img className="photo" src="images/photo.jpeg" alt="Photo de Votre Nom" />
-          <h1>Votre Nom</h1>
-          <p>Ce que vous faites, en une phrase.</p>
+          <img className="photo" src="images/photo.jpeg" alt="Photo de Mohamed Zitouni" />
+          <h1>Mohamed Zitouni</h1>
+          <p>Solutions utiles et bien pensées.</p>
+        </section>
+
+        <section id="projets" className="section-projets reveal">
+          <h2>Mes projets</h2>
+          <EventailProjets
+            onCardClick={handleCardClick}
+            registerCardRef={registerCardRef}
+            hiddenFlipId={hiddenFlip?.direction === 'return' ? hiddenFlip.id : null}
+          />
         </section>
 
         <section id="experience" className="section-cv reveal">
@@ -125,7 +135,10 @@ export default function Accueil() {
                 <h3>{bloc.categorie}</h3>
                 <ul className="competence-badges">
                   {bloc.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>
+                      <IconeCompetence nom={item} />
+                      <span>{item}</span>
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -133,13 +146,19 @@ export default function Accueil() {
           </div>
         </section>
 
-        <section id="projets" className="section-projets reveal">
-          <h2>Mes projets</h2>
-          <EventailProjets
-            onCardClick={handleCardClick}
-            registerCardRef={registerCardRef}
-            hiddenFlipId={hiddenFlip?.direction === 'return' ? hiddenFlip.id : null}
-          />
+        <section id="certificats" className="section-cv reveal">
+          <h2 className="section-titre">Certificats</h2>
+          <ul className="certificats-grille">
+            {certificats.map((cert) => (
+              <li key={cert.titre} className="certificat-carte">
+                <div className="certificat-entete">
+                  <h3>{cert.titre}</h3>
+                  <span className="timeline-periode">{cert.annee}</span>
+                </div>
+                <p className="certificat-etablissement">{cert.etablissement}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="langues" className="section-cv section-langues reveal">

@@ -9,10 +9,7 @@ export const experiences = [
     periode: 'Septembre – Présent',
     resume: '',
     points: [
-      'Administration des systèmes et du réseau de l’entreprise, configuration et supervision du serveur, configuration du réseau interne.',
-      'Développement d’une application web de gestion des déchets pour le personnel, planification des tâches, intégration des agréments et comptes clients.',
-      'Gestion des réseaux sociaux de l’entreprise, publication de contenus et animation des comptes.',
-      'Maintenance des équipements informatiques, dépannage matériel et logiciel, installation et mise à jour des postes.',
+     
     ],
   },
   {
@@ -23,12 +20,7 @@ export const experiences = [
     resume:
       'Développement d’un assistant vocal basé sur un LLM pour automatiser les appels téléphoniques : conversion parole en texte, analyse d’intention et réponse en dialecte algérien.',
     points: [
-      'Collecte de 20h de données audio avec transcription pour le fine-tuning du modèle ASR.',
-      'Collecte de 5000 instructions textuelles pour le fine-tuning du modèle LLM.',
-      'Amélioration de la métrique WER de l’ASR en darija algérien, passant de 70% à 43%.',
-      'Réduction de la perplexité du modèle LLM fine-tuné de 12.30 à 4.95.',
-      'Intégration des deux modèles au sein d’une application déployée en ligne.',
-      'Mise en place d’un système de notation et de collecte de données pour les futurs entraînements.',
+      
     ],
   },
   {
@@ -39,11 +31,7 @@ export const experiences = [
     resume:
       'Développement d’un modèle IA capable de détecter les accidents de la route à partir d’images de caméras de surveillance et d’envoyer des notifications en temps réel.',
     points: [
-      'Entraînement de trois modèles : détection d’accident, classification de gravité et détection de feu (précisions respectives : 0.866, 0.993 et 0.940).',
-      'Développement d’une application mobile en React Native / Expo pour recevoir les alertes en temps réel.',
-      'Intégration d’une base de données Firebase (Storage et Firestore) pour exploiter les images envoyées.',
-      'Intégration de cartes (Maps) pour obtenir la localisation exacte de l’accident.',
-      'Envoi automatique de notifications ciblées selon le profil de l’intervenant (pompiers, gendarmes, protection civile).',
+      
     ],
   },
 ]
@@ -76,6 +64,19 @@ export const competences = [
   {
     categorie: 'IA',
     items: ['Machine Learning', 'Deep Learning', 'Vision par ordinateur', 'NLP'],
+  },
+]
+
+export const certificats = [
+  {
+    titre: 'Master en Calcul Haute Performance (HPC)',
+    etablissement: 'Université des Sciences et Technologies Houari Boumediène — USTHB',
+    annee: '2026',
+  },
+  {
+    titre: 'Licence en Systèmes d’Information et Ingénierie Logicielle (ISIL)',
+    etablissement: 'Université des Sciences et Technologies Houari Boumediène — USTHB',
+    annee: '2024',
   },
 ]
 

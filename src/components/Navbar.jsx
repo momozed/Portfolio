@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 const LIENS = [
+  { id: 'projets', label: 'Projets' },
   { id: 'experience', label: 'Expérience' },
   { id: 'competences', label: 'Compétences' },
-  { id: 'projets', label: 'Projets' },
+  { id: 'certificats', label: 'Certificats' },
   { id: 'langues', label: 'Langues' },
 ]
 
