@@ -66,7 +66,7 @@ export const competences = [
   },
   {
     categorie: 'IA',
-    items: ['Machine Learning', 'Deep Learning', 'Vision par ordinateur', 'NLP'],
+    items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'NLP'],
   },
 ]
 

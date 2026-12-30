@@ -86,9 +86,10 @@ export default function Navbar({ onNavigateSection }) {
         <a
           href="#accueil"
           className="navbar-brand"
+          aria-label="Mohamed Zitouni — Accueil"
           onClick={(e) => allerVers(e, 'accueil')}
         >
-          Zitouni Mohamed
+          MZ
         </a>
 
         <button

@@ -7,6 +7,7 @@ import EventailProjets from '../components/EventailProjets.jsx'
 import { useTransitionFlip } from '../context/TransitionContext.jsx'
 import { certificats, competences, experiences, langues } from '../profil.js'
 import IconeCompetence from '../components/IconeCompetence.jsx'
+import Signature from '../components/Signature.jsx'
 
 export default function Accueil() {
   const canvasRef = useRef(null)
@@ -90,9 +91,12 @@ export default function Accueil() {
       <canvas id="scene" ref={canvasRef} aria-hidden="true" />
       <main ref={mainRef}>
         <section id="accueil" className="accueil">
-          <img className="photo" src="images/photo.jpeg" alt="Photo de Mohamed Zitouni" />
+          <div className="accueil-entete">
+            <img className="photo" src="images/photo.jpeg" alt="Photo de Mohamed Zitouni" />
+            <Signature />
+          </div>
           <h1>Mohamed Zitouni</h1>
-          <p>Solutions utiles et bien pensées.</p>
+          <p>Solutions utiles et bien pensées</p>
         </section>
 
         <section id="projets" className="section-projets reveal">
