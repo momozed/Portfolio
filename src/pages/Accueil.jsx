@@ -92,7 +92,7 @@ export default function Accueil() {
       <main ref={mainRef}>
         <section id="accueil" className="accueil">
           <div className="accueil-entete">
-            <img className="photo" src="images/photo.jpeg" alt="Photo de Mohamed Zitouni" />
+            <img className="photo" src="images/photo.jpg" alt="Photo de Mohamed Zitouni" />
             <Signature />
           </div>
           <h1>Mohamed Zitouni</h1>
