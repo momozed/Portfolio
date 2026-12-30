@@ -631,11 +631,37 @@ a {
   color: var(--texte);
 }
 
+.timeline-entreprise-ligne {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.45rem;
+}
+
+.timeline-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.timeline-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .timeline-entreprise {
   font-size: 1rem;
   font-weight: 600;
   color: var(--forme);
-  margin-top: 0.2rem;
   text-shadow: none;
 }
 
@@ -760,6 +786,12 @@ a {
   line-height: 1.3;
   color: var(--texte);
   flex: 1 1 200px;
+}
+
+.certificat-etablissement-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .certificat-etablissement {

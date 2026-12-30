@@ -6,6 +6,7 @@ export const experiences = [
     id: 'ts-groupe',
     poste: 'Administrateur systèmes et réseaux',
     entreprise: 'TS Groupe',
+    logo: 'logos/tsgroup.png',
     periode: 'Septembre – Présent',
     resume: '',
     points: [
@@ -16,6 +17,7 @@ export const experiences = [
     id: 'algerie-telecom',
     poste: 'Assistant vocal intelligent en darija algérienne',
     entreprise: 'Algérie Télécom',
+    logo: 'logos/algerietelecom.png',
     periode: 'Janvier – Juin 2026',
     resume:
       'Développement d’un assistant vocal basé sur un LLM pour automatiser les appels téléphoniques : conversion parole en texte, analyse d’intention et réponse en dialecte algérien.',
@@ -27,6 +29,7 @@ export const experiences = [
     id: 'usthb-accidents',
     poste: 'Système intelligent de détection d’accidents',
     entreprise: 'USTHB',
+    logo: 'logos/USTHB.png',
     periode: 'Janvier – Juin 2024',
     resume:
       'Développement d’un modèle IA capable de détecter les accidents de la route à partir d’images de caméras de surveillance et d’envoyer des notifications en temps réel.',
@@ -71,11 +74,13 @@ export const certificats = [
   {
     titre: 'Master en Calcul Haute Performance (HPC)',
     etablissement: 'Université des Sciences et Technologies Houari Boumediène — USTHB',
+    logo: 'logos/USTHB.png',
     annee: '2026',
   },
   {
     titre: 'Licence en Systèmes d’Information et Ingénierie Logicielle (ISIL)',
     etablissement: 'Université des Sciences et Technologies Houari Boumediène — USTHB',
+    logo: 'logos/USTHB.png',
     annee: '2024',
   },
 ]

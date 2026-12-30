@@ -112,7 +112,14 @@ export default function Accueil() {
                 <div className="timeline-entete">
                   <div>
                     <h3>{exp.poste}</h3>
-                    <p className="timeline-entreprise">{exp.entreprise}</p>
+                    <div className="timeline-entreprise-ligne">
+                      {exp.logo && (
+                        <span className="timeline-logo">
+                          <img src={exp.logo} alt={`Logo ${exp.entreprise}`} loading="lazy" />
+                        </span>
+                      )}
+                      <p className="timeline-entreprise">{exp.entreprise}</p>
+                    </div>
                   </div>
                   <span className="timeline-periode">{exp.periode}</span>
                 </div>
@@ -155,7 +162,14 @@ export default function Accueil() {
                   <h3>{cert.titre}</h3>
                   <span className="timeline-periode">{cert.annee}</span>
                 </div>
-                <p className="certificat-etablissement">{cert.etablissement}</p>
+                <div className="certificat-etablissement-ligne">
+                  {cert.logo && (
+                    <span className="timeline-logo">
+                      <img src={cert.logo} alt={`Logo ${cert.etablissement}`} loading="lazy" />
+                    </span>
+                  )}
+                  <p className="certificat-etablissement">{cert.etablissement}</p>
+                </div>
               </li>
             ))}
           </ul>
