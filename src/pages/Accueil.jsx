@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { creerScene } from '../scene.js'
 import EventailProjets from '../components/EventailProjets.jsx'
 import { useTransitionFlip } from '../context/TransitionContext.jsx'
+import { competences, experiences, langues } from '../profil.js'
 
 export default function Accueil() {
   const canvasRef = useRef(null)
@@ -18,7 +19,7 @@ export default function Accueil() {
 
     const scene3d = canvasRef.current ? creerScene(canvasRef.current) : null
     const mm = gsap.matchMedia()
-    const skipReveal = Boolean(state?.scrollToProjects)
+    const skipReveal = Boolean(state?.scrollToProjects || state?.scrollToSection)
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (scene3d) {
@@ -38,7 +39,7 @@ export default function Accueil() {
             y: 50,
             opacity: 0,
             stagger: 0.15,
-            scrollTrigger: { trigger: section, start: 'top 65%' },
+            scrollTrigger: { trigger: section, start: 'top 80%' },
           })
         })
       }
@@ -50,7 +51,7 @@ export default function Accueil() {
       mm.revert()
       scene3d?.detruire()
     }
-  }, [state?.scrollToProjects])
+  }, [state?.scrollToProjects, state?.scrollToSection])
 
   const registerCardRef = useCallback((id, el) => {
     if (el) {
@@ -87,11 +88,51 @@ export default function Accueil() {
     <>
       <canvas id="scene" ref={canvasRef} aria-hidden="true" />
       <main ref={mainRef}>
-        <section className="accueil">
+        <section id="accueil" className="accueil">
           <img className="photo" src="images/photo.jpeg" alt="Photo de Votre Nom" />
           <h1>Votre Nom</h1>
           <p>Ce que vous faites, en une phrase.</p>
         </section>
+
+        <section id="experience" className="section-cv reveal">
+          <h2 className="section-titre">Expérience</h2>
+          <ol className="timeline">
+            {experiences.map((exp) => (
+              <li key={exp.id} className="timeline-item">
+                <div className="timeline-entete">
+                  <div>
+                    <h3>{exp.poste}</h3>
+                    <p className="timeline-entreprise">{exp.entreprise}</p>
+                  </div>
+                  <span className="timeline-periode">{exp.periode}</span>
+                </div>
+                {exp.resume && <p className="timeline-resume">{exp.resume}</p>}
+                <ul className="timeline-points">
+                  {exp.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="competences" className="section-cv reveal">
+          <h2 className="section-titre">Compétences</h2>
+          <div className="competences-grille">
+            {competences.map((bloc) => (
+              <article key={bloc.categorie} className="competence-carte">
+                <h3>{bloc.categorie}</h3>
+                <ul className="competence-badges">
+                  {bloc.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="projets" className="section-projets reveal">
           <h2>Mes projets</h2>
           <EventailProjets
@@ -99,6 +140,18 @@ export default function Accueil() {
             registerCardRef={registerCardRef}
             hiddenFlipId={hiddenFlip?.direction === 'return' ? hiddenFlip.id : null}
           />
+        </section>
+
+        <section id="langues" className="section-cv section-langues reveal">
+          <h2 className="section-titre">Langues</h2>
+          <ul className="langues-grille">
+            {langues.map((langue) => (
+              <li key={langue.nom} className="langue-carte">
+                <span className="langue-nom">{langue.nom}</span>
+                {langue.detail && <span className="langue-detail">{langue.detail}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </>
